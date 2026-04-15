@@ -1,0 +1,33 @@
+WARNING: File System Check Recommended! An unsafe reboot may have caused an inconsistency in the disk drive.
+It is strongly recommended that you check the file system consistency before proceeding.
+Please run 'execute disk list' and then 'execute disk scan <ref#>'.
+Note: The device will reboot and scan the disk during startup. This may take up to an hour.
+Khalifa $ 
+Khalifa $ get system status | grep Virtual
+Virtual domains status: 1 in NAT mode, 0 in TP mode
+Virtual domain configuration: disable
+
+Khalifa $ get system status | grep Version
+Version: FortiGate-VM64 v7.6.4,build3596,250820 (GA.F)
+Timezone DB Version: 1.003
+Timezone DB IANA Version: 2024a
+Release Version Information: GA
+
+Khalifa $ get system console
+output              : standard 
+login               : enable 
+
+Khalifa $ config system admin
+
+Khalifa (admin) $ edit "script_useraa"
+new entry 'script_useraa' added
+
+Khalifa (script_useraa) $ set password "Fortinet123!"
+Please enter current administrator password: **************************
+next
+end
+Incorrect password.
+Command fail. Return code -37
+
+Khalifa (script_useraa) $ next
+Please enter current administrator password: exit
